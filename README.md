@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Farhaad Billing System
 
-## Getting Started
+Production-ready invoice and distribution management web app for Farhaad Dairy Distribution, built with Next.js 16 App Router, TypeScript, Supabase SSR auth, Tailwind CSS v4, shadcn-style UI primitives, React Hook Form, Zod, TanStack Table, Recharts, Zustand, Sonner, and `@react-pdf/renderer`.
 
-First, run the development server:
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local`:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+3. Apply the database schema in Supabase SQL editor using [supabase/migration.sql](/c:/Users/Admin/Downloads/billing-system/supabase/migration.sql).
+
+4. Create a user first in Supabase Authentication, then seed development data with [supabase/seed.sql](/c:/Users/Admin/Downloads/billing-system/supabase/seed.sql).
+   The seed script attaches all records to the email in `v_seed_email`, so update that value if you want the dashboard data to appear for a different account.
+
+5. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack Notes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 App Router only
+- Server Components for page data fetching
+- Server Actions for mutations
+- Supabase SSR auth for protected routes
+- `proxy.ts` for route protection
+- Tailwind v4 with Plus Jakarta Sans to match the reference dashboard feel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+- `app/` route tree for auth and dashboard pages
+- `components/` reusable UI, layout, and feature modules
+- `lib/actions/` all server actions
+- `lib/data.ts` server-side read helpers
+- `lib/supabase/` SSR and browser client setup
+- `lib/validations/` Zod input contracts
+- `types/` app and database types
+- `supabase/` migration and seed files
 
-To learn more about Next.js, take a look at the following resources:
+## Verification
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If image uploads are added later, make sure your Supabase storage bucket is public or provide signed URLs through the server.
